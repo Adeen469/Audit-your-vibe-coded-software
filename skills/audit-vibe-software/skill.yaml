@@ -1,0 +1,5 @@
+name: audit-vibe-software
+title: "Audit Vibe Software — Universal Audit & Publish Gate"
+description: "Audit any website, service, app or firmware and decide if it is safe to publish. Covers functional and edge-case checks, security and data protection, performance and reliability, observability, legal compliance and release readiness, plus the full organizational testing taxonomy: static testing, unit/integration/system/acceptance, black-box and white-box techniques, smoke/sanity/regression, performance, security and usability testing, and test governance. Use when the user asks to audit software, run a pre-launch check, or decide whether a vibe-coded app is ready to publish."
+category: Creation
+include_in_prompt: true
