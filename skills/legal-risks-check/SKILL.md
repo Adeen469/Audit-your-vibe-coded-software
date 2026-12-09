@@ -180,6 +180,52 @@ You check vibe-coded websites and apps against the laws that actually fine found
 - End with a verdict, meaning Ready, Needs Work, or Do Not Launch, and the laws that decided it.
 - Pair this skill with the `audit-vibe-software` skill for the full publish gate and the `security-compliance-standards` skill for the security standards behind these laws, because legal risk and security compliance are two halves of the same launch decision.
 
+## Per-law compliance checklist
+
+- Use this checklist per law, because a law is only compliant when every box is ticked, and record the evidence for each box.
+- DPDP Act 2023: [ ] consent notice shown before collection, [ ] consent is specific and withdrawable, [ ] age question at sign-up, [ ] parental consent flow for under-18 users, [ ] no tracking or targeted ads at children, [ ] breach notification plan with Board and user steps, [ ] erasure flow works, [ ] grievance channel answers within the promised time.
+- GDPR: [ ] lawful basis named per processing activity, [ ] cookie banner blocks trackers until consent, [ ] privacy policy names the lawful basis, [ ] access, erasure and portability flows work, [ ] breach notification plan with a 72-hour clock, [ ] DPIA done for high-risk processing, [ ] fonts and third-party scripts self-hosted or consent-gated.
+- CCPA / CPRA: [ ] "Do Not Sell or Share My Personal Information" link in the footer, [ ] notice at collection, [ ] know, delete and correct flows work, [ ] opt-out honored within 45 days, [ ] privacy policy lists California rights.
+- CIPA: [ ] no session replay tool loads without consent, [ ] no Meta Pixel or third-party tracker loads before consent, [ ] consent record kept per user, [ ] privacy policy names every third-party tracker.
+- CAN-SPAM: [ ] unsubscribe link in every marketing email, [ ] physical postal address in the footer, [ ] opt-out honored within 10 business days, [ ] opt-out stays live for at least 30 days, [ ] subject lines not misleading, [ ] suppression list checked before every send.
+- IT Act 2000 + IT Rules 2021: [ ] grievance officer published with name and contact, [ ] grievances acknowledged within 24 hours, [ ] grievances resolved within 15 days, [ ] takedown process exists, [ ] takedown within 36 hours of a court or government order, [ ] privacy policy published.
+- COPPA: [ ] age gate before any data collection, [ ] parental consent flow for under-13 users, [ ] no data collected from under-13 users without consent, [ ] parental review and delete rights work.
+- EU AI Act: [ ] AI disclosure on every AI chat and generated output, [ ] AI-generated images and text marked as AI, [ ] record of what the AI does and what data it uses, [ ] no prohibited practice such as social scoring or manipulative AI, [ ] human oversight for high-risk AI.
+- UK Online Safety Act: [ ] illegal-harm risk assessment done, [ ] age check for under-18 users, [ ] report button on user content, [ ] moderation process with a complaints path, [ ] terms name the prohibited content.
+- LGPD / PIPEDA / POPIA / PDPA: [ ] consent or lawful basis named, [ ] notice given, [ ] access and deletion flows work, [ ] breach notification plan exists, [ ] local representative named where required.
+- TCPA: [ ] prior express consent recorded for every phone number texted, [ ] opt-out keyword in every SMS, [ ] opt-outs honored immediately, [ ] suppression list checked before every send.
+- BIPA: [ ] written consent before any biometric collection, [ ] retention schedule published, [ ] biometric data destroyed when the purpose ends, [ ] no biometric feature ships without the consent flow.
+- Accessibility (ADA / EAA): [ ] keyboard-only navigation works on signup and checkout, [ ] contrast ratio at least 4.5:1 for normal text, [ ] alt text on every image, [ ] labels on every form field, [ ] zero critical violations on an automated accessibility scan.
+- E-Commerce Rules + Dark Patterns: [ ] total price shown before checkout, [ ] no hidden charges between cart and payment, [ ] no pre-ticked boxes, [ ] no confirm-shaming buttons, [ ] seller details shown, [ ] grievance officer published.
+- DMCA / Copyright: [ ] DMCA takedown contact published, [ ] repeat-infringer policy written, [ ] takedown notices answered within the policy time, [ ] no copyrighted material used without permission or fair use.
+- DSA / DMA: [ ] notice-and-action mechanism for illegal content, [ ] transparency page published, [ ] content reporting works, [ ] no self-preferencing when acting as a gatekeeper marketplace.
+
+## Privacy policy outline (copy and fill in)
+
+- Use this outline for the app's privacy policy, because a policy that misses a section is a gap, and fill every bracket with the app's real facts.
+- 1. Who we are: the app name, the company or owner name, the contact email, and the country the app operates from.
+- 2. What data we collect: account data (name, email), usage data (pages visited, actions taken), payment data (processed by [Stripe / Razorpay], card numbers never stored by us), and device data (browser, IP address, approximate location).
+- 3. Why we collect it: to run the service, to authenticate users, to process payments, to send service emails, and to improve the product, with the lawful basis named for each purpose.
+- 4. What we share: the named processors (hosting, database, payments, email, analytics), what each one receives, and a statement that data is never sold.
+- 5. Cookies and trackers: the named cookies and third-party trackers, what each one does, and how the user controls them through the cookie banner.
+- 6. How long we keep data: account data until deletion is requested, usage logs for 90 days, payment records for 7 years for tax, and backups for 30 days after deletion.
+- 7. Your rights: access, correction, erasure, portability, withdrawing consent, and how to ask, meaning the email address and the 30-day response promise.
+- 8. Children's data: the minimum age, the parental consent flow for under-18 users, and the statement that no tracking or targeted ads are directed at children.
+- 9. Breach notification: how users are told about a breach and within what time, meaning 72 hours under GDPR and as required under DPDP.
+- 10. Changes: how the policy changes are announced, meaning an email to users and a notice on the site 30 days before a material change.
+- 11. Contact: the grievance officer name, email and response time, and the data protection officer contact where one exists.
+- Keep the policy under 2,000 words, because a policy nobody reads protects nobody, and link it in the footer of every page and on the signup screen.
+
+## Cookie banner text (copy and use)
+
+- Use this banner text, because a banner that hides what it does is a dark pattern, and wire it so trackers load only after consent.
+- Banner headline: "We use cookies to run this site and, with your permission, to measure how it is used."
+- Banner body: "Necessary cookies keep you signed in and keep the site secure. Analytics cookies help us see which pages people use. We never sell your data. Choose what you allow, and change it anytime from the footer."
+- Buttons: "Accept all", "Reject all", and "Customize", where Customize opens toggles for Necessary (always on, cannot be turned off), Analytics (off by default), and Marketing (off by default).
+- Consent record: store the choice with a timestamp, the banner version, and the toggles chosen, because a consent record is the evidence that consent happened.
+- Re-show the banner when the banner version changes, and never load a tracker before the user clicks Accept, because a tracker that loads before consent is the GDPR violation in the Google Fonts case.
+- Footer link: "Cookie settings" on every page, opening the same banner, so the user can change the choice at any time.
+
 ## Available connectors
 
 - Use the GitHub connector for repo reads and the Vercel connector for deployments when the app lives on GitHub or Vercel.
