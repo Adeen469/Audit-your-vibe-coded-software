@@ -24,6 +24,18 @@ A universal audit skill for any website, service, app or firmware — built for 
     └── legal-risks-check/
         ├── SKILL.md      # Laws that fine vibe-coded apps (DPDP, GDPR, CIPA, CAN-SPAM + 12 more)
         └── skill.yaml
+    ├── secure-payments/
+    │   ├── SKILL.md      # Stripe/Razorpay: server price checks, webhook verification, refunds
+    │   └── skill.yaml
+    ├── secure-auth/
+    │   ├── SKILL.md      # Clerk/Supabase Auth: sessions, MFA, reset, revocation, OAuth
+    │   └── skill.yaml
+    ├── password-hashing-totp/
+    │   ├── SKILL.md      # Argon2id/bcrypt, salt/pepper, migration, TOTP 2FA, backup codes
+    │   └── skill.yaml
+    └── mobile-app-build/
+        ├── SKILL.md      # React Native/Flutter: offline, push, store release
+        └── skill.yaml
 ```
 
 ## Skills in this repo
@@ -90,6 +102,34 @@ Check a vibe-coded app against 16 laws that actually fine founders. For each law
 
 Includes a priority order (fix per-violation penalties first) and a Ready / Needs Work / Do Not Launch verdict. Not legal advice — take real legal advice before relying on it.
 
+### 6. secure-payments — Take Money Without Getting Robbed
+
+- **Checkout** — session created on the server, price from the database, never from the client
+- **Webhook** — signature verified, duplicates handled by event ID, order created only after payment confirmed
+- **Subscriptions & refunds** — status from the webhook, cancellations and dunning, refunds through the processor
+- **PCI** — no card numbers in your database, hosted checkout keeps you out of scope
+
+### 7. secure-auth — Login That Doesn't Leak Accounts
+
+- **Signup & login** — server validation, strong passwords, email verification, 5/min login limit, generic errors
+- **Sessions** — server-side when possible, short-lived JWTs, Secure/HttpOnly/SameSite cookies, revoke on logout and password change
+- **MFA & reset** — TOTP second factor, backup codes, reset link expires in 15–60 min, single-use token
+- **OAuth & deletion** — verify ID token on server, link by verified email, full delete on request
+
+### 8. password-hashing-totp — Store Passwords Right, Add 2FA Right
+
+- **Hashing** — Argon2id by default, bcrypt when unavailable, never MD5/SHA1, unique salt per password, pepper when possible, cost tuned to 100–500 ms
+- **Migration** — migrate on next login, track progress, force reset for never-logging-in accounts
+- **TOTP** — RFC 6238, encrypted secret, QR shown once, ±1 step window for clock drift
+- **Recovery** — hashed single-use backup codes, verified email fallback, log every MFA change
+
+### 9. mobile-app-build — Ship Android & iOS from One Codebase
+
+- **Stack** — React Native + Expo/EAS or Flutter, pick what the team knows
+- **Structure** — feature folders, navigation library, thumb-first design
+- **Data** — same API as the website, local DB cache, offline queue, FCM/APNs push
+- **Release** — secure token storage, MobSF scan on the release build, real-device test, store submission with privacy policy
+
 ## Install
 
 ### Claude Code / OpenCode / Antigravity
@@ -98,7 +138,7 @@ Copy the skill folder into your skills directory:
 
 ```bash
 # Example: OpenCode / Claude Code skills folder
-cp -r skills/audit-vibe-software skills/autocannon-load-test skills/lighthouse-speed-test skills/gitleaks-secrets-scan skills/legal-risks-check ~/.config/opencode/skills/
+cp -r skills/audit-vibe-software skills/autocannon-load-test skills/lighthouse-speed-test skills/gitleaks-secrets-scan skills/legal-risks-check skills/secure-payments skills/secure-auth skills/password-hashing-totp skills/mobile-app-build ~/.config/opencode/skills/
 ```
 
 Or clone the whole repo and point your tool at it:
@@ -122,6 +162,14 @@ Or run one of the three pre-launch checks from the reel:
 > Use the gitleaks-secrets-scan skill and check git history for leaked secrets.
 >
 > Use the legal-risks-check skill and check which laws apply to my app before launch.
+>
+> Use the secure-payments skill and check my Stripe checkout for price tampering.
+>
+> Use the secure-auth skill and check my login flow, sessions, and MFA.
+>
+> Use the password-hashing-totp skill and check my password hashing and TOTP 2FA.
+>
+> Use the mobile-app-build skill and plan my Android and iOS app.
 
 The skill audits all four areas, runs the publish gate, and ends with a Publish / Do Not Publish verdict listing every blocking issue by name.
 

@@ -1,0 +1,5 @@
+name: mobile-app-build
+title: "Mobile App Build — Ship Android & iOS from One Codebase"
+description: "Build a mobile app for Android and iOS with React Native or Flutter: project setup, navigation, state, API calls, offline support, push notifications, device testing, and app store release (EAS, Expo, Gradle, Xcode). Covers the mistakes vibe-coded apps make most, such as no offline support, and a release build never tested on a real device. Use when the user asks to build a mobile app, convert a website to an app, or release on Play Store or App Store."
+category: Creation
+include_in_prompt: true

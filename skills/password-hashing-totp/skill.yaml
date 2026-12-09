@@ -1,0 +1,5 @@
+name: password-hashing-totp
+title: "Password Hashing & TOTP — Store Passwords Right, Add 2FA Right"
+description: "Store passwords correctly and add TOTP two-factor authentication in any stack: Argon2id, bcrypt and scrypt, salting and pepper, migrating from weak hashes, TOTP setup with authenticator apps, secret storage, backup codes, clock drift, and account recovery. Covers the mistakes vibe-coded apps make most, such as MD5 passwords, and a TOTP secret stored in plain text. Use when the user asks how to hash passwords, add 2FA, or fix a login security bug."
+category: Creation
+include_in_prompt: true

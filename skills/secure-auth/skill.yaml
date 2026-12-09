@@ -1,0 +1,5 @@
+name: secure-auth
+title: "Secure Auth — Login That Doesn't Leak Accounts"
+description: "Add authentication securely in any stack with Clerk, Supabase Auth or NextAuth: email and password, OAuth, sessions and JWT, MFA and 2FA, password reset, logout revocation, brute-force protection, and account deletion. Covers the mistakes vibe-coded apps make most, such as storing plain passwords, and a reset link that never expires. Use when the user asks to add login, fix an auth bug, or check a signup flow."
+category: Creation
+include_in_prompt: true

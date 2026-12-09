@@ -1,0 +1,5 @@
+name: secure-payments
+title: "Secure Payments — Take Money Without Getting Robbed"
+description: "Integrate payments securely in any stack with Stripe or Razorpay: server-side price checks, webhook signature verification, idempotency, checkout flow, subscriptions, refunds, test mode, and PCI-DSS basics. Covers the mistakes vibe-coded apps make most, such as trusting the price from the client, and no webhook verification. Use when the user asks to add payments, fix a payment bug, or check a checkout flow."
+category: Creation
+include_in_prompt: true
