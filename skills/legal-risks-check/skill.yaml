@@ -1,0 +1,5 @@
+name: legal-risks-check
+title: "Legal Risks Check — Laws That Can Fine Your Vibe-Coded App"
+description: "Check a vibe-coded website or app against the laws that actually fine founders: India's DPDP Act and IT Act, EU GDPR and AI Act, California CCPA/CPRA and CIPA, US CAN-SPAM, COPPA, TCPA and BIPA, UK Online Safety Act, global privacy laws (LGPD, PIPEDA, POPIA, PDPA), accessibility laws, India's consumer and dark-pattern rules, DMCA/copyright, and EU DSA/DMA. For each law: who it applies to, what it requires, the maximum penalty, a real case, and the exact check to run on the app. Use when the user asks whether an app is legally safe, which laws apply, or what to fix before launch."
+category: Creation
+include_in_prompt: true

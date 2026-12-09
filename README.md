@@ -21,6 +21,9 @@ A universal audit skill for any website, service, app or firmware — built for 
     └── gitleaks-secrets-scan/
         ├── SKILL.md      # Scan git history for leaked secrets with Gitleaks
         └── skill.yaml
+    └── legal-risks-check/
+        ├── SKILL.md      # Laws that fine vibe-coded apps (DPDP, GDPR, CIPA, CAN-SPAM + 12 more)
+        └── skill.yaml
 ```
 
 ## Skills in this repo
@@ -75,6 +78,18 @@ Scan any Git repo for leaked secrets with Gitleaks — API keys, tokens, private
 - **Scan** — `gitleaks detect` (working tree), `gitleaks detect --log-opts=--all` (full history), `gitleaks protect --staged` (pre-commit)
 - **Fix a leak** — revoke the key first, then remove from history (`git filter-repo` / BFG), add to `.gitignore`, replace with env vars, re-scan to zero
 
+### 5. legal-risks-check — Laws That Can Fine Your App
+
+Check a vibe-coded app against 16 laws that actually fine founders. For each law: who it applies to, what it requires, the maximum penalty, a real case, and the exact check.
+
+- **India** — DPDP Act 2023 (max ₹250 crore, child consent, duties from 13 May 2027), IT Act 2000 + IT Rules 2021 (grievance officer, takedown), Consumer Protection E-Commerce Rules 2020 + Dark Patterns Guidelines 2023
+- **EU** — GDPR (max €20M / 4% turnover; Google Fonts case: €100 damages, Munich 2022), EU AI Act (max €35M / 7%; transparency duties already apply), DSA / DMA (max 6% / 10% turnover)
+- **USA** — CIPA (session replay, $5,000 per violation, courts split), CAN-SPAM ($53,088 per email), COPPA (under-13, parental consent), TCPA (SMS, $500–$1,500 per message), BIPA (biometrics, $1,000–$5,000 per violation), CCPA / CPRA (California privacy), ADA (accessibility)
+- **UK** — Online Safety Act 2023 (age checks, £18M / 10% turnover)
+- **Global privacy** — LGPD (Brazil), PIPEDA (Canada), POPIA (South Africa), PDPA (Singapore)
+
+Includes a priority order (fix per-violation penalties first) and a Ready / Needs Work / Do Not Launch verdict. Not legal advice — take real legal advice before relying on it.
+
 ## Install
 
 ### Claude Code / OpenCode / Antigravity
@@ -83,7 +98,7 @@ Copy the skill folder into your skills directory:
 
 ```bash
 # Example: OpenCode / Claude Code skills folder
-cp -r skills/audit-vibe-software skills/autocannon-load-test skills/lighthouse-speed-test skills/gitleaks-secrets-scan ~/.config/opencode/skills/
+cp -r skills/audit-vibe-software skills/autocannon-load-test skills/lighthouse-speed-test skills/gitleaks-secrets-scan skills/legal-risks-check ~/.config/opencode/skills/
 ```
 
 Or clone the whole repo and point your tool at it:
@@ -105,6 +120,8 @@ Or run one of the three pre-launch checks from the reel:
 > Use the lighthouse-speed-test skill and check my site speed on mobile.
 >
 > Use the gitleaks-secrets-scan skill and check git history for leaked secrets.
+>
+> Use the legal-risks-check skill and check which laws apply to my app before launch.
 
 The skill audits all four areas, runs the publish gate, and ends with a Publish / Do Not Publish verdict listing every blocking issue by name.
 
