@@ -9,12 +9,23 @@ A universal audit skill for any website, service, app or firmware — built for 
 ├── README.md
 ├── LICENSE
 └── skills/
-    └── audit-vibe-software/
-        ├── SKILL.md      # The full skill: 4 audit areas + publish gate + testing taxonomy
-        └── skill.yaml    # Skill metadata (name, description, category)
+    ├── audit-vibe-software/
+    │   ├── SKILL.md      # The full skill: 4 audit areas + publish gate + testing taxonomy
+    │   └── skill.yaml    # Skill metadata (name, description, category)
+    ├── autocannon-load-test/
+    │   ├── SKILL.md      # Load-test with Autocannon (100 users, latency, errors)
+    │   └── skill.yaml
+    ├── lighthouse-speed-test/
+    │   ├── SKILL.md      # Speed-test with Google Lighthouse (Core Web Vitals)
+    │   └── skill.yaml
+    └── gitleaks-secrets-scan/
+        ├── SKILL.md      # Scan git history for leaked secrets with Gitleaks
+        └── skill.yaml
 ```
 
-## What the skill covers
+## Skills in this repo
+
+### 1. audit-vibe-software — Universal Audit & Publish Gate
 
 **Audit areas (4)**
 
@@ -38,6 +49,32 @@ A universal audit skill for any website, service, app or firmware — built for 
 - **Functional & non-functional** — smoke, sanity, regression, exploratory/retesting, load & stress, security (CIA + non-repudiation), client-server/distributed, GUI/usability/accessibility, operational
 - **Governance** — test plan & entry/exit criteria, test case database, defect lifecycle (New → Open → Assign → Test → Verified → Closed), reporting & metrics, manual vs automation in CI/CD
 
+### 2. autocannon-load-test — Load Test Before Launch
+
+Simulate real users with Autocannon and find out if your app survives traffic.
+
+- **Run** — `npx autocannon <url>`, `npx autocannon -c 100 -d 10 <url>` (100 users, 10 seconds)
+- **Read** — average + p50/p90/p95/p99 latency, requests/sec, errors, timeouts, 4xx/5xx counts
+- **Verdict** — Pass / Slow / Fails Under Load (e.g. avg 1,860 ms at 100 users = launch blocker)
+- **Fix** — slow queries & N+1, caching, rate limits, connection pools, background jobs — then re-test with the same settings
+
+### 3. lighthouse-speed-test — Speed Test Like Google Does
+
+Speed-test any website with Google Lighthouse on a cheap phone + slow 4G.
+
+- **Run** — Chrome DevTools → Lighthouse tab, `npx lighthouse <url> --view`, or PageSpeed Insights
+- **Read** — Performance / Accessibility / Best Practices / SEO scores + Core Web Vitals (LCP < 2.5s, INP < 200ms, CLS < 0.1)
+- **Verdict** — Good (90+), Needs Work (50–89), Launch Blocker (< 50) — e.g. LCP 5.9s, score 41/100 = too slow to launch
+- **Fix** — optimize images (WebP/AVIF, lazy-load), remove render-blocking JS/CSS, caching + CDN, fix layout shift, alt text & contrast
+
+### 4. gitleaks-secrets-scan — Find Leaked Secrets in Git History
+
+Scan any Git repo for leaked secrets with Gitleaks — API keys, tokens, private keys and passwords hiding in code, config and full git history.
+
+- **Install** — Windows (`choco install gitleaks`), Mac (`brew install gitleaks`), Linux (binary / `go install`), Docker
+- **Scan** — `gitleaks detect` (working tree), `gitleaks detect --log-opts=--all` (full history), `gitleaks protect --staged` (pre-commit)
+- **Fix a leak** — revoke the key first, then remove from history (`git filter-repo` / BFG), add to `.gitignore`, replace with env vars, re-scan to zero
+
 ## Install
 
 ### Claude Code / OpenCode / Antigravity
@@ -46,7 +83,7 @@ Copy the skill folder into your skills directory:
 
 ```bash
 # Example: OpenCode / Claude Code skills folder
-cp -r skills/audit-vibe-software ~/.config/opencode/skills/
+cp -r skills/audit-vibe-software skills/autocannon-load-test skills/lighthouse-speed-test skills/gitleaks-secrets-scan ~/.config/opencode/skills/
 ```
 
 Or clone the whole repo and point your tool at it:
@@ -60,6 +97,14 @@ git clone https://github.com/Adeen469/Audit-your-vibe-coded-software.git
 Ask your AI assistant to audit your software, for example:
 
 > Use the audit-vibe-software skill and audit my app — is it ready to publish?
+
+Or run one of the three pre-launch checks from the reel:
+
+> Use the autocannon-load-test skill and load-test my app with 100 users.
+>
+> Use the lighthouse-speed-test skill and check my site speed on mobile.
+>
+> Use the gitleaks-secrets-scan skill and check git history for leaked secrets.
 
 The skill audits all four areas, runs the publish gate, and ends with a Publish / Do Not Publish verdict listing every blocking issue by name.
 

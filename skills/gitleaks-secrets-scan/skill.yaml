@@ -1,0 +1,5 @@
+name: gitleaks-secrets-scan
+title: "Gitleaks Secrets Scan — Find Leaked Secrets in Git History"
+description: "Scan any Git repository for leaked secrets with Gitleaks: API keys, tokens, private keys and passwords hidden in code, config and full git history. Covers installation on Windows, Mac and Linux, scanning the working tree, staged files and full history, reading findings, and fixing leaks the right way: revoke first, remove from history, add to .gitignore, and block future leaks with pre-commit hooks and CI. Use when the user asks to scan for leaked secrets, check git history, or run a pre-launch secrets check."
+category: Creation
+include_in_prompt: true

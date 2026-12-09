@@ -1,0 +1,5 @@
+name: autocannon-load-test
+title: "Autocannon Load Test — Check If Your App Survives Real Traffic"
+description: "Load-test any website or API with Autocannon before launch: simulate real users, measure latency, throughput and errors, and find the breaking point. Covers installation with npx, running tests against local and live URLs, reading results (latency percentiles, requests per second, errors, timeouts), and fixing slow endpoints. Use when the user asks to load-test an app, check if it handles 100 users, or run a pre-launch performance check."
+category: Creation
+include_in_prompt: true

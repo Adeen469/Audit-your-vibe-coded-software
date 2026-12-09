@@ -1,0 +1,5 @@
+name: lighthouse-speed-test
+title: "Lighthouse Speed Test — Score Your Website Like Google Does"
+description: "Speed-test any website with Google Lighthouse: measure performance, accessibility, best practices and SEO on real mobile hardware and slow networks, read the scores, and fix what drags them down. Covers running Lighthouse from Chrome DevTools, CLI and PageSpeed Insights, understanding Core Web Vitals (LCP, INP, CLS), and the most common fixes. Use when the user asks to check website speed, run Lighthouse, or fix a low performance score before launch."
+category: Creation
+include_in_prompt: true
