@@ -1,0 +1,5 @@
+name: security-audit
+title: "Security Audit — Multi-Phase Vulnerability Review"
+description: "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Multi-phase security audits with independently verified, machine-readable findings: reconnaissance, threat model, hunting, attack classes, validation and reporting, plus diff review and unit review workflows. Use for security questions, focused reviews, vulnerability research, security audits, pen tests, or the security review of one change."
+category: Creation
+include_in_prompt: true

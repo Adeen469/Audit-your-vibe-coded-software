@@ -33,9 +33,13 @@ A universal audit skill for any website, service, app or firmware — built for 
     ├── password-hashing-totp/
     │   ├── SKILL.md      # Argon2id/bcrypt, salt/pepper, migration, TOTP 2FA, backup codes
     │   └── skill.yaml
-    └── mobile-app-build/
-        ├── SKILL.md      # React Native/Flutter: offline, push, store release
-        └── skill.yaml
+    ├── mobile-app-build/
+    │   ├── SKILL.md      # React Native/Flutter: offline, push, store release
+    │   └── skill.yaml
+    └── security-audit/
+        ├── SKILL.md      # Multi-phase security audit: verified, machine-readable findings
+        ├── skill.yaml
+        └── ...           # Reference guides (attack classes, hunting, validation) + audit scripts
 ```
 
 ## Skills in this repo
@@ -130,6 +134,13 @@ Includes a priority order (fix per-violation penalties first) and a Ready / Need
 - **Data** — same API as the website, local DB cache, offline queue, FCM/APNs push
 - **Release** — secure token storage, MobSF scan on the release build, real-device test, store submission with privacy policy
 
+### 10. security-audit — Multi-Phase Vulnerability Review
+
+- **Workflows** — full codebase audit, diff review (one change), unit review (per-module), each finding independently verified
+- **Coverage** — attack classes, web protocol & auth, client-side, cloud & deployment, supply chain, AI/LLM, memory safety, resource exhaustion
+- **Method** — reconnaissance → threat model → hunting → validation → machine-readable report with source evidence and smallest effective fix
+- **Scripts** — dependency scanning, coverage ledger and findings validators included in the skill folder
+
 ## Install
 
 ### Claude Code / OpenCode / Antigravity
@@ -138,7 +149,7 @@ Copy the skill folder into your skills directory:
 
 ```bash
 # Example: OpenCode / Claude Code skills folder
-cp -r skills/audit-vibe-software skills/autocannon-load-test skills/lighthouse-speed-test skills/gitleaks-secrets-scan skills/legal-risks-check skills/secure-payments skills/secure-auth skills/password-hashing-totp skills/mobile-app-build ~/.config/opencode/skills/
+cp -r skills/audit-vibe-software skills/autocannon-load-test skills/lighthouse-speed-test skills/gitleaks-secrets-scan skills/legal-risks-check skills/secure-payments skills/secure-auth skills/password-hashing-totp skills/mobile-app-build skills/security-audit ~/.config/opencode/skills/
 ```
 
 Or clone the whole repo and point your tool at it:
@@ -170,6 +181,8 @@ Or run one of the three pre-launch checks from the reel:
 > Use the password-hashing-totp skill and check my password hashing and TOTP 2FA.
 >
 > Use the mobile-app-build skill and plan my Android and iOS app.
+>
+> Use the security-audit skill and run a full security audit of my codebase.
 
 The skill audits all four areas, runs the publish gate, and ends with a Publish / Do Not Publish verdict listing every blocking issue by name.
 
