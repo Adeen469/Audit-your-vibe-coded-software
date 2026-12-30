@@ -65,6 +65,109 @@ You audit any website, service, app or firmware and decide whether it is safe to
 - Check rollback readiness, because a tested rollback or hotfix path must exist before publishing, not after the first incident.
 - Confirm the team knows who is on call for the launch, because a launch without an owner is a launch without a safety net.
 
+## Launch checklist: the 20 things AI-built apps miss
+
+Check every item before launch, because an app built with AI breaks when real users show up if these were never asked for. Mark each item pass, fail, or not applicable with the evidence, and treat a fail on a SECURE or RELIABLE item as a publish blocker.
+
+FAST
+
+- Caching: hot reads are cached with a TTL and invalidated on write, because hitting the database for every request falls over at real traffic.
+- Debouncing: search input and autosave are debounced, meaning one request after typing stops, not one per keystroke.
+- Lazy loading: below-the-fold images and heavy routes load late, and the hero and first screen never do.
+- Pagination: every list endpoint is paginated with a capped limit, because returning the whole table dies as data grows.
+
+BEAUTIFUL
+
+- Skeleton loaders: loading screens show placeholders shaped like the content, not a spinner on a blank page.
+- Optimistic UI: likes, toggles and deletes update instantly and roll back with an error when the server says no.
+- Responsive layout: key pages work at 360, 768 and 1440 px with no horizontal scroll, overlap or cut-off buttons.
+- Empty states: every list and search shows a clear empty message with one next action, separate from the error state.
+
+SECURE
+
+- Password hashing: passwords are stored only as a slow hash (Argon2id, bcrypt or scrypt) with a unique salt per user, never plain or reversibly encrypted.
+- Hidden API keys: no secret key exists in client code, the repo or git history, and server keys are never prefixed for the browser.
+- User roles: roles and per-record authorization are checked on the server for every request, and user A cannot read or change user B's data.
+- SQL injection protection: every query is parameterized or uses an ORM safely, with no string-built SQL anywhere.
+- Rate limiting: login, signup, search and other expensive endpoints are rate-limited, with 429 and `Retry-After` when the limit is hit.
+
+SCALABLE
+
+- Load balancer: more than one instance can serve traffic behind a load balancer with health checks, or the single-instance limit is a written, accepted risk.
+- Background queues: slow work such as email, image processing and AI calls runs in a queue with retries, not inside the request.
+- Circuit breakers: calls to failing dependencies stop fast and fall back gracefully instead of dragging every request down.
+- Idempotency keys: mutating requests, above all payments, accept an `Idempotency-Key` so a retry never double-charges or double-creates.
+
+RELIABLE
+
+- Automatic backups: database and file backups run on a schedule outside the production account, alert on failure, and a restore has been tested with row counts checked.
+- API timeouts: every outbound call has a timeout, the server answers 504 past its own deadline, and retries are bounded with backoff.
+- Auto rollback: a bad deploy rolls back automatically on error-rate or health-check failure, with a tested manual rollback as fallback.
+
+## Attack prevention checklist: the 46 attacks
+
+Check every attack below before launch, because these are the attacks a vibe-coded app actually meets first. Mark each item pass, fail, or not applicable with evidence. Items marked BLOCKER are publish blockers when they fail, because each one is a direct path to data loss, account takeover or stolen money. The Hinglish names are Maalik's shorthand for the same attack, kept next to the standard name so both are findable. Deep fixes live in the `vibe-site-security`, `secure-auth`, `authorization`, `secure-payments` and `rate-limiting` skills.
+
+INJECTION
+
+- [ ] 1/17. Script in username = Cross-Site Scripting (XSS, stored, reflected, DOM): user text is escaped on render, user HTML and Markdown are sanitized, and a nonce CSP is enforced. BLOCKER
+- [ ] 12/15. DROP TABLE = SQL Injection: every query is parameterized or safely ORM-built, with no string-built SQL anywhere. BLOCKER
+- [ ] 16. NoSQL Injection: query fields are type-cast by a strict schema, so an operator object cannot stand in for a string. BLOCKER
+- [ ] 18. OS Command Injection: no shell string is built from user input; programs run with argument arrays and allowlisted values. BLOCKER
+- [ ] 19. Path Traversal: file paths are resolved and confined to their folder, or files are fetched by issued ID, never by raw user filename. BLOCKER
+- [ ] 20. SSRF: server-side fetches are host-allowlisted, private and loopback IPs are blocked, redirects re-checked, timeouts and size caps set. BLOCKER
+- [ ] 21. XXE: XML parsers have external entities and DTDs disabled, or XML input is not accepted at all.
+- [ ] 22. SSTI: user input is a template variable with autoescaping, never the template source. BLOCKER
+- [ ] 23. HTTP Header / CRLF Injection: header values reject CR and LF and are set through the framework header API.
+- [ ] 5. AI ko bhool jao bolo = Prompt Injection: user and retrieved text are data, not instructions; model tools are least-privilege and server-authorized; model output is validated before use. BLOCKER when the model can touch data or money.
+
+ACCESS CONTROL
+
+- [ ] 2/24. URL ki ID badli = IDOR / BOLA: ownership is checked server-side on every object access, tested with a second user's token. BLOCKER
+- [ ] 3/25. /admin seedha = Broken Function Level Authorization: admin routes and admin-only actions check role server-side and return 403 to normal users calling them directly. BLOCKER
+- [ ] 6. Signup pe admin: role is set server-side to the default at signup; role or admin fields in the body are ignored or rejected. BLOCKER
+- [ ] 26. Mass Assignment: request bodies bind to a field allowlist and unknown fields are rejected, on signup, profile and every update. BLOCKER
+
+AUTH AND SESSION
+
+- [ ] 30. Brute Force: login is rate-limited per IP and per account with lockout and CAPTCHA after failures. BLOCKER
+- [ ] 31. Credential Stuffing: new passwords are checked against breached-password lists, failure rate across accounts is watched, MFA is offered.
+- [ ] 11. Login code guess = OTP brute force: codes expire in 5 to 10 minutes, allow at most 5 attempts, are single-use, hashed at rest and rate-limited. BLOCKER
+- [ ] 35. Account Enumeration: login, signup, reset and OTP responses are identical whether or not the account exists.
+- [ ] 32. Session Hijacking: session cookies are Secure, HttpOnly and SameSite, session id rotates after login, sessions are revocable server-side. BLOCKER
+- [ ] 33. Weak Session / Token Forgery: tokens are signed with ML-DSA or Ed25519, never RSA, `alg` is allowlisted, expiry, issuer and audience are verified, secrets are strong and rotated. BLOCKER
+- [ ] 34. CSRF: state-changing requests carry CSRF protection and cookies use SameSite. BLOCKER
+
+PAYMENT AND BUSINESS LOGIC
+
+- [ ] 7. ₹1 ka plan = Price Tampering: price and total are computed server-side from the database; the client sends only product IDs. BLOCKER
+- [ ] 8/27. Fake payment = Webhook and Payment Payload Spoofing: webhook signatures are verified with the raw body, orders are created only after verified payment, duplicates are ignored by event id. BLOCKER
+- [ ] 9. Coupon x100 = Coupon Abuse: coupon validity, discount and redemption limits are enforced server-side and atomically with the order. BLOCKER
+- [ ] 10. Order -1 item = Negative Quantity: quantity and amounts validate range as well as type, quantity at least 1, totals recomputed server-side. BLOCKER
+- [ ] 28. Race Conditions (TOCTOU): stock, balance and coupon decrements are atomic conditional updates or locked transactions, tested with parallel requests. BLOCKER
+
+BROWSER, HEADERS AND TRANSPORT
+
+- [ ] 36. Clickjacking: `frame-ancestors` in CSP and `X-Frame-Options: DENY` are sent on every HTML response.
+- [ ] 37. MitM and SSL Stripping: HTTPS everywhere with HSTS of at least one year, no plain HTTP route reachable. BLOCKER
+- [ ] 38. MIME Sniffing: `X-Content-Type-Options: nosniff` is sent, and uploads are served with correct content types.
+- [ ] 39. CORS Misconfiguration: origins are allowlisted exactly, no wildcard on user-data routes, no reflected origin with credentials. BLOCKER
+- [ ] 40. Malicious Script / Resource Loading: third-party scripts are reviewed, pinned or self-hosted, and CSP limits where scripts may load from.
+- [ ] 41. SRI Tampering: CDN scripts and styles carry `integrity` hashes, or are self-hosted.
+- [ ] 29. Open Redirect: redirect targets are relative paths on the same site, never arbitrary URLs from parameters.
+
+FILES, SECRETS AND DISCLOSURE
+
+- [ ] 14/45. selfie.jpg.php = Malicious File Upload: type is magic-byte checked server-side, double extensions rejected, files random-renamed, stored private, never executed. BLOCKER
+- [ ] 4/43. API key browser mein / Git mein .env = Secret and API Key Leaks: no secret in client code, bundles, repo or git history, verified by a clean gitleaks scan; leaked keys are revoked, not just deleted. BLOCKER
+- [ ] 13. Git mein .env: `.env` files are gitignored before the first push and history is scanned, because deleting a commit does not un-leak a key. BLOCKER
+- [ ] 44. Information Disclosure via Stack Traces: production errors are generic, debug mode is off, no stack trace, SQL or config reaches the user.
+- [ ] 42. Vulnerable Dependencies: zero critical or high audit findings, lockfile pinned, automated update PRs on, AI-suggested packages verified to exist. BLOCKER for criticals.
+
+AVAILABILITY
+
+- [ ] 46. App-DoS / ReDoS: body and upload sizes capped, expensive endpoints rate-limited and timed out, no user input compiled as regex, global limit and billing caps set. BLOCKER for paid AI endpoints.
+
 ## Publish gate
 
 - Run the automated CI gate first, meaning linting, type-checking, unit and integration tests, security and dependency checks, and clean builds pass automatically on the release candidate.
@@ -190,6 +293,8 @@ You audit any website, service, app or firmware and decide whether it is safe to
 - [ ] Health endpoint returns 200, zero unresolved Critical errors in 7 days
 - [ ] Privacy and terms live, deletion flow works, cookie consent blocks trackers
 - [ ] Rollback tested in staging and completes in under 5 minutes
+- [ ] All 20 launch-checklist items marked pass, fail or not applicable with evidence, and no SECURE or RELIABLE item failing
+- [ ] All 46 attack-prevention items marked pass, fail or not applicable with evidence, and no BLOCKER item failing
 - [ ] Verdict given as Publish or Do Not Publish, with blockers listed by name
 
 ## Available connectors

@@ -150,6 +150,14 @@ const paymentIntent = await stripe.paymentIntents.create(
 - For Razorpay, the receipt field plays the same role, because the same receipt on a second order create returns the same order, so use a stable receipt like `order_<orderId>`.
 - Never reuse an idempotency key for a different amount, because the processor returns the first result and the user is charged the wrong amount.
 
+## Coupons, quantities and race conditions
+
+- Validate quantity, price and totals on the server from the database, meaning quantity is an integer from 1 to a sane cap and the total is recomputed server-side, because an order with quantity -1 or a client-sent total is a refund the attacker pays themselves.
+- Treat a coupon as money, meaning the server checks the code exists, is in date, applies to this cart, and has redemptions left, and the discount is computed server-side, because a coupon applied in the browser is a discount of whatever size the attacker types.
+- Enforce one-use and limited-use coupons atomically, meaning redemption is recorded in the same database transaction as the order with a unique constraint per user and coupon, because two parallel checkouts with the same code (coupon x100) both pass a read-then-write check.
+- Make balance, stock and coupon decrements atomic, meaning a conditional update that only succeeds when enough remains, or a transaction with row locking, because race conditions (TOCTOU) are how one balance gets spent twice and one item gets sold to two buyers.
+- Re-check the amount actually paid against the order total in the webhook before fulfilling, because a real payment for the wrong amount is still the wrong payment.
+
 ## Subscriptions and refunds
 
 - Store the subscription ID and status from the webhook, because the subscription lives with the processor, not in your database.
@@ -233,6 +241,9 @@ const paymentIntent = await stripe.paymentIntents.create(
 - [ ] Refunds go through the processor's API and are logged.
 - [ ] No card number, CVV, or full card detail is stored in the database.
 - [ ] Webhook secret is in an environment variable, never in code.
+- [ ] Quantity is a server-validated integer of at least 1, and the total is recomputed from database prices, never taken from the client.
+- [ ] Coupon validity, discount and redemption limits are enforced server-side, atomically with the order, so parallel checkouts cannot reuse a one-use code.
+- [ ] Stock, balance and coupon decrements are atomic conditional updates or locked transactions, tested with parallel requests.
 
 ## Available connectors
 

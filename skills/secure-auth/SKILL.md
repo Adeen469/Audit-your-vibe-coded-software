@@ -37,6 +37,9 @@ You add authentication so only the right user gets into the right account, and a
 - Send a verification email on signup, and do not let the account do anything important until the email is verified.
 - Rate-limit login to 5 attempts per minute per IP and per account, because brute force is the usual attack, and pair this with the `rate-limiting` skill.
 - Return a generic error for a failed login, meaning "Invalid email or password", because "email not found" tells an attacker which emails exist.
+- Make signup, password reset and OTP responses identical whether or not the account exists, meaning same message, same status and roughly same timing, because account enumeration through a reset form is how attackers build the target list for credential stuffing.
+- Defend against credential stuffing, meaning attackers replaying email and password pairs leaked from other sites, with the breached-password check at signup and password change, per-account plus per-IP rate limits, CAPTCHA after failures, and MFA, because rate limiting alone does not stop one correct leaked password per account.
+- Alert the user on a login from a new device or location, because a stuffing success the user hears about is an account they can still save.
 
 ## Sessions and JWT
 
@@ -45,6 +48,8 @@ You add authentication so only the right user gets into the right account, and a
 - Send the token in a Secure, HttpOnly, SameSite cookie, because a token in localStorage can be stolen by XSS.
 - Check the session on every request, because a session that is not checked is not a session.
 - Log the user out everywhere on password change, because a changed password must kill every session, including the thief's.
+- Issue a fresh session id after login and after any privilege change, and never accept a session id the client chose before login, because session fixation plants a known session id and waits for the victim to log in with it.
+- Bind sessions to a server-side record you can revoke, and show users their active sessions with a revoke button, because a hijacked session you cannot kill stays hijacked until it expires.
 
 ## Session cookie settings
 
@@ -94,6 +99,9 @@ Set-Cookie: session=eyJhbGciOiJFZERTQSIs...; Path=/; HttpOnly; Secure; SameSite=
 - Send the password reset link to the email on file, and make it expire in 15 to 60 minutes, because a reset link that never expires is a permanent backdoor.
 - Make the reset token single-use and unguessable, because a reset token that can be guessed is an account takeover.
 - Pair this skill with the `password-hashing-totp` skill for the hashing and TOTP detail.
+- Treat every one-time code as a password with a tiny keyspace, meaning a 6-digit OTP has only a million options, so cap attempts at 5 per code, expire the code in 5 to 10 minutes, make it single-use, and rate-limit code requests per account and per IP, because an OTP without an attempt cap is guessable by a script in minutes.
+- Generate OTPs and reset tokens with a cryptographic random generator, store only a hash of the code server-side, and compare in constant time, because a predictable or plainly stored code is a backdoor with a database read.
+- Never accept an OTP for a different purpose or account than it was issued for, and invalidate earlier codes when a new one is sent, because a login code that also resets the password doubles the attack surface.
 
 ## Passkeys first (WebAuthn/FIDO2)
 
@@ -160,6 +168,9 @@ Set-Cookie: session=eyJhbGciOiJFZERTQSIs...; Path=/; HttpOnly; Secure; SameSite=
 - [ ] OAuth ID tokens are verified on the server and linked by verified email.
 - [ ] Account deletion removes data, sessions, and backups within the retention window.
 - [ ] Every auth event is logged, and logs are kept 180 days for India.
+- [ ] OTPs expire in 5 to 10 minutes, allow at most 5 attempts, are single-use, hashed at rest and rate-limited per account and IP.
+- [ ] Signup, reset and OTP responses do not reveal whether an account exists, and new passwords are checked against breached-password lists.
+- [ ] Session id rotates after login and privilege change, and sessions can be listed and revoked server-side.
 
 ## Available connectors
 
